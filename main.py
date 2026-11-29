@@ -449,5 +449,10 @@ def update():
         net_lobby.send_position(rev_mgr.account_id, active_player.x, active_player.y, active_player.z, active_player.rotation_y)
 
 if __name__ == "__main__":
+    try:
+        from ecosystem_updater import enable_ecosystem_autoupdate
+        enable_ecosystem_autoupdate("Run-Or-Dont", "v2.5")
+    except Exception:
+        pass
     enter_main_menu()
     app.run()
